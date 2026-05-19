@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Iron Deviation &amp; Calibration Calculator | Fortify Health</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <img src="logo.png" class="logo" alt="Fortify Health Logo">
+    <h1>Iron Deviation Calculator</h1>
+
+    <div class="section-card">
+      <div class="section-title">Output Readings</div>
+
+      <label>Output as per Calibration Chart (g/min)</label>
+      <input type="number" id="calOutput" placeholder="Enter calibration output" step="0.01" min="0">
+
+      <label>Actual Output Observed (g/min)</label>
+      <input type="number" id="actOutput" placeholder="Enter actual output" step="0.01" min="0">
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">Premix : Dilutor Ratio</div>
+
+      <div class="ratio-row">
+        <div class="ratio-field">
+          <label>Premix Parts</label>
+          <input type="number" id="ratioP" placeholder="e.g. 1" step="0.01" min="0.01" value="1">
+        </div>
+        <div class="ratio-sep">:</div>
+        <div class="ratio-field">
+          <label>Dilutor Parts</label>
+          <input type="number" id="ratioD" placeholder="e.g. 4999" step="1" min="1" value="4999">
+        </div>
+      </div>
+
+      <label>Standard Premix Addition Rate</label>
+      <input type="text" value="200 g/MT (Fixed)" disabled>
+    </div>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="results" id="resultsBox" style="display:none;">
+      <p><b>Output Deviation:</b> <span id="deviation"></span> %</p>
+      <p><b>Iron Level:</b> <span id="iron"></span> mg/kg</p>
+      <p><b>Dilution Factor:</b> <span id="dilutionFactor"></span></p>
+      <p><b>Premix : Dilutor Ratio:</b> <span id="ratioDisplay"></span></p>
+      <p><b>Calibration Requirement:</b></p>
+      <div id="status" class="status"></div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
